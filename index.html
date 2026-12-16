@@ -15,8 +15,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FBFBFB">
 <link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
-<noscript><meta http-equiv="refresh" content="3;url=https://claude.ai/artifact/K1mQRkW9mDqHoRwz9niG62"></noscript>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="FINANSPER">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:#FBFBFB;color:#111;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;place-items:center;text-align:center;padding:24px}
@@ -45,13 +48,16 @@ small{display:block;color:#9CA3AF;margin-top:16px;font-size:13px}
   <div class="after">
     <p>Tus finanzas, simples</p>
     <a class="btn" id="go" href="https://claude.ai/artifact/K1mQRkW9mDqHoRwz9niG62">Abrir FINANSPER</a>
-    <small id="note">Te llevamos a la app…</small>
+    <small id="note">Para tenerla como app: en Safari tocá Compartir → «Agregar a pantalla de inicio».</small>
   </div>
 </main>
 <script>
 {
   const url = "https://claude.ai/artifact/K1mQRkW9mDqHoRwz9niG62";
-  setTimeout(() => { location.replace(url); }, 2200);
+  // Opened from the home-screen icon: go straight to the app.
+  // Opened in the browser: stay, so there is time to add it to the home screen.
+  const standalone = window.navigator.standalone === true || matchMedia("(display-mode: standalone)").matches || /[?&]app=1/.test(location.search);
+  if (standalone) setTimeout(() => { location.replace(url); }, 1300);
 }
 </script>
 </body>
